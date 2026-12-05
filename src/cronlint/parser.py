@@ -59,6 +59,13 @@ def _looks_like_schedule_text(token: str) -> bool:
     return bool(_SCHEDULE_TOKEN_RE.match(token))
 
 
+_USER_NAME_RE = re.compile(r"^[a-z_][a-z0-9_.-]*[$]?$|^[0-9]+$", re.IGNORECASE)
+
+
+def _valid_user_name(token: str) -> bool:
+    return bool(_USER_NAME_RE.fullmatch(token))
+
+
 def _looks_like_user(token: str) -> bool:
     """True when a sixth token can be the cron.d user column.
 
@@ -265,7 +272,10 @@ def _parse_task_line(
     # wrote a six-field schedule into a file that does not take one; a path
     # there means the user column is missing. Both are worth parsing as the
     # schedule rather than reading the token as a user name.
-    if user_column and count >= 6 and _looks_like_user(tokens[5][0]):
+    # A system cron file reserves token 6 for the user. Named accounts such
+    # as `may`/`mon` and numeric UIDs must not be mistaken for a seconds
+    # field. Wildcards, ranges and paths still signal a missing user column.
+    if user_column and count >= 6 and _valid_user_name(tokens[5][0]):
         expression_tokens = tokens[:5]
         user = tokens[5][0]
         command_index = 6

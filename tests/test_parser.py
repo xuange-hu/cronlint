@@ -28,6 +28,21 @@ def test_user_crontab_has_no_user_column():
     assert task.expression.raw == "0 12 * * mon"
 
 
+def test_system_cron_accepts_named_and_numeric_users():
+    for username in ("may", "mon", "1000", "root"):
+        app = app_from(f"0 12 * * * {username} /bin/job\n", source="/etc/cron.d/jobs")
+        task = app.tasks[0]
+        assert task.user == username
+        assert task.command == "/bin/job"
+        assert task.expression.raw == "0 12 * * *"
+
+
+def test_system_cron_missing_user_keeps_path_as_command():
+    task = app_from("0 12 * * * /bin/job\n", source="/etc/cron.d/jobs").tasks[0]
+    assert task.user is None
+    assert task.command == "/bin/job"
+
+
 def test_cron_d_reads_the_user_column():
     app = app_from("0 2 * * * appuser /opt/app/migrate.sh\n", source="/etc/cron.d/app")
     assert app.assume_user
