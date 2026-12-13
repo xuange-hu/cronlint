@@ -1,5 +1,11 @@
 # cronlint
 
+> **Fleet note:** this auditor is vendored into [seclint](https://github.com/xuange-hu/seclint) —
+> one command that dispatches every auditor in the fleet by filename, merges their SARIF into a
+> single report, and marks the lines where independent engines agree. This repo stays the source
+> of truth for its own rules.
+
+
 [![CI](https://github.com/xuange-hu/cronlint/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/cronlint/actions/workflows/ci.yml)
 ![tests-194%20passing](https://img.shields.io/badge/tests-194%20passing-brightgreen)
 ![dependencies-0](https://img.shields.io/badge/dependencies-0-blue)
