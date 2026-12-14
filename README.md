@@ -62,6 +62,10 @@ Every finding carries `file:line`, a byte offset, the offending slice, and a fix
 
 ## 3-step start
 
+> **Not on PyPI yet.** The commands below install the `v1` tag straight from
+> git; the name on PyPI is reserved but nothing is published there. `pip
+> install cronlint` would 404 today.
+
 ```bash
 pip install "cronlint @ git+https://github.com/xuange-hu/cronlint"
 

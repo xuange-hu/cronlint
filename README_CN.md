@@ -52,6 +52,9 @@ crontab 配错不会报错，只会静默地在错误的时间执行。四类 sh
 
 ## 三步上手
 
+> **PyPI 上还没有发布。** 下面的命令直接从 git 装 `v1` 标签；PyPI 名字已占位，
+> 现在 `pip install cronlint` 会 404。
+
 ```bash
 pip install "cronlint @ git+https://github.com/xuange-hu/cronlint"
 
