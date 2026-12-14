@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "accepted": [
+    {
+      "fingerprint": "d7badb7c5fdb8dc4",
+      "rule": "generic-password-assignment",
+      "uri": "README.md",
+      "level": "note",
+      "message": "Generic password assignment (confidence=likely, entropy=3.00, masked=hunt**2)); bucket:docs"
+    },
+    {
+      "fingerprint": "c430f32b0ef80c3a",
+      "rule": "generic-password-assignment",
+      "uri": "README.md",
+      "level": "note",
+      "message": "Generic password assignment (confidence=likely, entropy=3.00, masked=hunt**2`); bucket:docs"
+    },
+    {
+      "fingerprint": "69f103207cdfd6ad",
+      "rule": "generic-password-assignment",
+      "uri": "README_CN.md",
+      "level": "note",
+      "message": "Generic password assignment (confidence=likely, entropy=3.00, masked=hunt**2)); bucket:docs"
+    },
+    {
+      "fingerprint": "5af62905107b0f6c",
+      "rule": "generic-password-assignment",
+      "uri": "README_CN.md",
+      "level": "note",
+      "message": "Generic password assignment (confidence=likely, entropy=3.00, masked=hunt**2`); bucket:docs"
+    }
+  ]
+}
