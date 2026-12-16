@@ -418,7 +418,14 @@ def overlaps(left: Expression, right: Expression) -> bool:
             return None
         if dom.is_wildcard and dow.is_wildcard:
             return None  # every day
-        return dom.values
+        # cron's OR rule: a wildcard on either side means the other field
+        # alone decides the day; when both are restricted the union matches
+        # (the job fires when either field triggers).
+        if dom.is_wildcard:
+            return dow.values
+        if dow.is_wildcard:
+            return dom.values
+        return dom.values | dow.values
 
     left_day, right_day = day_possible(left), day_possible(right)
     if left_day is None or right_day is None:
