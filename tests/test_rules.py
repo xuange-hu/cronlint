@@ -50,8 +50,9 @@ _SAMPLES: dict[str, tuple[str, str]] = {
         "0 12 * * mon /opt/a.sh\n30 4 * * fri /opt/a.sh\n",
         "crontab",
     ),
-    "CRN052": (
-        "0 12 * * mon /opt/a.sh\n0 12 * * fri /opt/b.sh\n",
+    "CRN052": (  # same Monday 12:00 = true collision (mon-vs-fri never overlaps)
+
+        "0 12 * * mon /opt/a.sh\n0 12 * * mon /opt/b.sh\n",
         "crontab",
     ),
     "CRN053": (
