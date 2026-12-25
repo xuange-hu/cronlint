@@ -154,7 +154,7 @@ imported inside `build_server()` only — the CLI never loads it
 git clone https://github.com/xuange-hu/cronlint
 cd cronlint
 pip install -e ".[mcp]" pytest ruff
-pytest          # 189 tests
+pytest          # 194 tests
 ruff check src tests
 ```
 
